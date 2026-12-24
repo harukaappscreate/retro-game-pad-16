@@ -1,0 +1,116 @@
+(footprint "Kailh_Choc_V1"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Kailh Choc V1 PG1350 key switch, PCB layout from maker drawing CPG135001D01-12")
+  (attr through_hole)
+  (fp_text reference "REF**"
+    (at 0 -8.6)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 87f2df28-fd2f-4cfa-a909-f38fafa1ccce))
+  (fp_text value "Kailh_Choc_V1"
+    (at 0 8.6)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 93ddee81-de5b-44c1-a42c-375c777856c6))
+  (pad "" np_thru_hole circle
+    (at 0 0)
+    (size 3.4 3.4)
+    (drill 3.4)
+    (layers "*.Cu" "*.Mask")
+    (tstamp f31db37e-9e55-4eb4-aef4-2f184f4db722))
+  (pad "" np_thru_hole circle
+    (at -5.5 0)
+    (size 1.9 1.9)
+    (drill 1.9)
+    (layers "*.Cu" "*.Mask")
+    (tstamp c8d951b7-3934-4bbc-bc30-ee55ad31d981))
+  (pad "" np_thru_hole circle
+    (at 5.5 0)
+    (size 1.9 1.9)
+    (drill 1.9)
+    (layers "*.Cu" "*.Mask")
+    (tstamp e999bb4e-7375-408b-927c-9e2c3ca4821a))
+  (pad "1" thru_hole circle
+    (at 0 -5.9)
+    (size 2.2 2.2)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (tstamp c308510c-d00f-4709-a4c0-dafb16c81c97))
+  (pad "2" thru_hole circle
+    (at 5 -3.8)
+    (size 2.2 2.2)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 6fc56817-c4f8-4e3d-81d7-576ce2b43dc4))
+  (fp_line
+    (start -7.5 -7.5)
+    (end 7.5 -7.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 08dd11ed-6626-4267-89d6-e0e6692dc0be))
+  (fp_line
+    (start 7.5 -7.5)
+    (end 7.5 7.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 151ea871-2d9f-4cd5-ad06-d077c65bb0d3))
+  (fp_line
+    (start 7.5 7.5)
+    (end -7.5 7.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 2e0e692b-3371-4e37-8e6c-6cd07115e6eb))
+  (fp_line
+    (start -7.5 7.5)
+    (end -7.5 -7.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 6e00c11f-3396-4145-940c-a9353d7c5a99))
+  (fp_line
+    (start -7.75 -7.75)
+    (end 7.75 -7.75)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 6d6f60fd-49d2-44d1-bad8-42224125e2f8))
+  (fp_line
+    (start 7.75 -7.75)
+    (end 7.75 7.75)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 1153899b-373d-46ff-a270-6e94c46c86f8))
+  (fp_line
+    (start 7.75 7.75)
+    (end -7.75 7.75)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 003b5d3d-9a55-436c-a12b-5e0285bf711d))
+  (fp_line
+    (start -7.75 7.75)
+    (end -7.75 -7.75)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp a683be83-1a49-4f6c-a806-49b51caee09e)))

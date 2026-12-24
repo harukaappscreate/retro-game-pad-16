@@ -1,0 +1,110 @@
+(footprint "Omron_B3FS-4055P"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Omron B3FS-4055P 12x12x7.3 mm tactile switch, pads from datasheet")
+  (attr smd)
+  (fp_text reference "REF**"
+    (at 0 -7.1)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp caf9a25c-0324-4ad4-891a-ed5204e3008f))
+  (fp_text value "Omron_B3FS-4055P"
+    (at 0 7.1)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 64fc2847-58c7-40f5-958e-5b8ba654ec53))
+  (pad "2" smd roundrect
+    (at -7.15 -2.5)
+    (size 2.3 2.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.05)
+    (tstamp 4c059e65-cf47-4d0d-8b8b-296d7c23ed85))
+  (pad "2" smd roundrect
+    (at 7.15 -2.5)
+    (size 2.3 2.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.05)
+    (tstamp 2cef5c9d-a50c-412d-bf3a-612e13a064a1))
+  (pad "1" smd roundrect
+    (at -7.15 2.5)
+    (size 2.3 2.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.05)
+    (tstamp 62915163-4a55-4e82-800c-7f548a3f7091))
+  (pad "1" smd roundrect
+    (at 7.15 2.5)
+    (size 2.3 2.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.05)
+    (tstamp 4d071060-0b9b-4019-b0f1-4fff2cd4ecca))
+  (fp_line
+    (start -6 -6)
+    (end 6 -6)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp e938338b-fc42-43ee-ad91-743ff0cb6783))
+  (fp_line
+    (start 6 -6)
+    (end 6 6)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 90f7228d-58b0-4b76-965d-b09d54bdc7f2))
+  (fp_line
+    (start 6 6)
+    (end -6 6)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp bf33553a-8f97-4da4-b9d2-f79269f92ea6))
+  (fp_line
+    (start -6 6)
+    (end -6 -6)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp bacced95-9c01-4414-a85a-76093b85e2b1))
+  (fp_line
+    (start -8.55 -6.25)
+    (end 8.55 -6.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 790629e0-1dd8-496f-a173-fd0df3c9351f))
+  (fp_line
+    (start 8.55 -6.25)
+    (end 8.55 6.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 7cccf3af-058b-479b-a086-ffb56c8cb3b9))
+  (fp_line
+    (start 8.55 6.25)
+    (end -8.55 6.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 3467fa0d-a089-4756-a1d0-b3bd6b66e39f))
+  (fp_line
+    (start -8.55 6.25)
+    (end -8.55 -6.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 97109364-cbac-4e51-8e89-d4b78b718d94)))

@@ -1,0 +1,51 @@
+ERC report (2026-12-24T20:49:44, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: シンボル 'Thermistor_NTC' が、ライブラリ 'Device' のコピーと一致しません
+    ; warning
+    @(254.00 mm, 217.17 mm): シンボル TH1 [Thermistor_NTC]
+[lib_symbol_mismatch]: シンボル 'USB_C_Receptacle_USB2.0_16P' が、ライブラリ 'Connector' のコピーと一致しません
+    ; warning
+    @(40.64 mm, 76.20 mm): シンボル J1 [USB_C_Receptacle_USB2.0_16P]
+[lib_symbol_mismatch]: シンボル 'LED' が、ライブラリ 'Device' のコピーと一致しません
+    ; warning
+    @(288.29 mm, 201.93 mm): シンボル D4 [LED]
+[lib_symbol_mismatch]: シンボル '2N7002' が、ライブラリ 'Transistor_FET' のコピーと一致しません
+    ; warning
+    @(373.38 mm, 144.78 mm): シンボル Q3 [2N7002]
+[lib_symbol_mismatch]: シンボル 'AO3400A' が、ライブラリ 'Transistor_FET' のコピーと一致しません
+    ; warning
+    @(78.74 mm, 205.74 mm): シンボル Q4 [AO3400A]
+[lib_symbol_mismatch]: シンボル 'Micro_SD_Card_Det_Hirose_DM3AT' が、ライブラリ 'Connector' のコピーと一致しません
+    ; warning
+    @(66.04 mm, 74.93 mm): シンボル J3 [Micro_SD_Card_Det_Hirose_DM3AT]
+[lib_symbol_mismatch]: シンボル '2N7002' が、ライブラリ 'Transistor_FET' のコピーと一致しません
+    ; warning
+    @(142.24 mm, 229.87 mm): シンボル Q6 [2N7002]
+
+***** Sheet /Battery/
+
+***** Sheet /Power/
+
+***** Sheet /MCU/
+
+***** Sheet /LCD/
+
+***** Sheet /Audio/
+
+***** Sheet /microSD/
+
+***** Sheet /Pads/
+
+***** Sheet /Keys/
+
+***** Sheet /Mechanical/
+
+ ** ERC messages: 7  Errors 0  Warnings 7
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

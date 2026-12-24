@@ -1,0 +1,713 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "48f165d5-7b00-47f4-b81e-f86f5c8cc1ab")
+  (paper "A3")
+  (title_block
+    (title "RETRO GAME PAD 16 - unofficial device for Pyxel")
+    (date "2026-12-24")
+    (rev "0.1")
+    (company "haruka_apps")
+    (comment 1 "Retro Board Jam 2026 entry - not built, not tested")
+    (comment 2 "License: MIT (c) 2026 haruka_apps"))
+  (lib_symbols)
+  (sheet
+    (at 35 55)
+    (size 78 40)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 236 214 1))
+    (uuid "017f9ee6-725e-409d-ba05-62d56abd685a")
+    (property "Sheetname" "Battery"
+      (at 35 54.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-battery.kicad_sch"
+      (at 35 95.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "2")))))
+  (sheet
+    (at 35 120)
+    (size 78 40)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 236 214 1))
+    (uuid "b6043106-a85f-48b6-9aa8-b2a668d605d4")
+    (property "Sheetname" "Power"
+      (at 35 119.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-power.kicad_sch"
+      (at 35 160.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "3")))))
+  (sheet
+    (at 170 85)
+    (size 78 58)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 222 236 255 1))
+    (uuid "38f12d92-a28f-47d8-bce4-4e27424458b6")
+    (property "Sheetname" "MCU"
+      (at 170 84.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-mcu.kicad_sch"
+      (at 170 143.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "4")))))
+  (sheet
+    (at 305 45)
+    (size 78 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 226 247 230 1))
+    (uuid "d09e0492-4d52-4c61-8bed-ce030297c5e5")
+    (property "Sheetname" "LCD"
+      (at 305 44.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-lcd.kicad_sch"
+      (at 305 75.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "5")))))
+  (sheet
+    (at 305 125)
+    (size 78 38)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 247 230 247 1))
+    (uuid "f3a16071-2456-4e76-aaad-d6b855c6b62b")
+    (property "Sheetname" "Audio"
+      (at 305 124.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-audio.kicad_sch"
+      (at 305 163.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "6")))))
+  (sheet
+    (at 305 88)
+    (size 78 24)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 250 214 1))
+    (uuid "05adb3fc-4f63-4127-9a23-bef7be506564")
+    (property "Sheetname" "microSD"
+      (at 305 87.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-sd.kicad_sch"
+      (at 305 112.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "7")))))
+  (sheet
+    (at 305 178)
+    (size 78 38)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 247 230 247 1))
+    (uuid "9a508bb1-f4c9-4a65-b868-e6d9ca0bc36c")
+    (property "Sheetname" "Pads"
+      (at 305 177.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-pads.kicad_sch"
+      (at 305 216.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "8")))))
+  (sheet
+    (at 170 175)
+    (size 78 40)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 236 236 236 1))
+    (uuid "2769e927-e4bf-4564-8537-2ef440e5c51e")
+    (property "Sheetname" "Keys"
+      (at 170 174.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-keys.kicad_sch"
+      (at 170 215.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "9")))))
+  (sheet
+    (at 35 185)
+    (size 78 24)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 236 236 236 1))
+    (uuid "a1865506-aadb-4831-9b25-f81fcec1496e")
+    (property "Sheetname" "Mechanical"
+      (at 35 184.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-game-pad-16-mech.kicad_sch"
+      (at 35 209.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab"
+          (page "10")))))
+  (text "4 x AAA in polarized holders"
+    (at 38 62.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "c63a21d9-0029-4cca-afe9-65dc44db5fd0"))
+  (text "PTC 1.1 A, reverse-battery FET"
+    (at 38 67.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "e117d049-e55a-47b3-9a56-d4c5f69a0a40"))
+  (text "TPS2121: USB first, cut above 7.6 V"
+    (at 38 72.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1c2ff5ba-d8b7-49cd-a8ff-cd4b229306b4"))
+  (text "4 cell taps + NTC to the ADC"
+    (at 38 78.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "fece42f6-5b61-49b7-9b92-4846da14b2f3"))
+  (text "No charging into dry cells"
+    (at 38 83.3 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "cb4c71ca-e938-45e8-bbe5-fdd12aa6853b"))
+  (text "USB-C (power, USB of the ESP32-S3)"
+    (at 38 127.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "c15c82c6-c94b-4385-9c33-a93b8c8b70ea"))
+  (text "TPS63070 5 V (from 3.4 to 7.6 V)"
+    (at 38 132.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "d8309880-df11-4f05-a2b1-ff341877b979"))
+  (text "AP63203 3.3 V, AP2112K 1.8 V"
+    (at 38 137.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "df5c6c03-ab58-4482-931c-1fbb2df778a1"))
+  (text "ESP32-S3-WROOM-1-N16R8"
+    (at 173 92.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1928dfa4-2bad-4a8a-85bc-eb4fd4447755"))
+  (text "16 MB flash / 8 MB PSRAM"
+    (at 173 97.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "f4646970-0b59-4adb-8643-e4454fc8d830"))
+  (text "Runs Pyxel (.py) from flash or microSD"
+    (at 173 102.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "137ba206-6561-4736-ba44-4413c7a43473"))
+  (text "BOOT / RESET on the back"
+    (at 173 108.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1fc4e279-acea-4928-b987-7e974d0c9847"))
+  (text "2.8 inch 320 x 240 IPS"
+    (at 308 52.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "65fb73e6-8d26-4e19-9ab6-c3ce4a1218c9"))
+  (text "ST7789VI, 4-wire SPI"
+    (at 308 57.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "4e29909e-6f0a-48da-ba06-ae86b1d9f48f"))
+  (text "FPC folds under the panel"
+    (at 308 62.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "4dd73217-aff9-4f16-b8f7-d11a8127ae72"))
+  (text "DM3AT, SDMMC 1-bit"
+    (at 308 95.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "0709e8e2-027a-48f8-84a4-1c8671090cd2"))
+  (text "card detect"
+    (at 308 100.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "ced92a35-846f-4669-b867-053939094636"))
+  (text "TLV320AIC3100 (I2S + I2C)"
+    (at 308 132.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "9aa5de5a-3fcd-4371-bfe2-68df9f8419f6"))
+  (text "MEMS mic, AUDIO IN, PHONES"
+    (at 308 137.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "faba585b-e4fa-4f01-b68f-7c07596f22ac"))
+  (text "28 mm speaker, 8 ohm 1 W"
+    (at 308 142.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "3dce855a-4ef7-48c4-8be5-03d42fc10b1d"))
+  (text "10 function keys"
+    (at 173 182.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "dbde14ae-5f1e-4437-a5d4-bf69ed017212"))
+  (text "D-pad, A / B / X / Y"
+    (at 173 187.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "ca25e3d9-0850-4019-8932-eb17b955310c"))
+  (text "2 encoders, volume slider"
+    (at 173 192.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "93549dcd-29a8-4d31-9b52-ecfead80f512"))
+  (text "3 x TCA9555 (I2C + INT)"
+    (at 173 198.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "b54c73e6-24fd-4bef-b40d-e52d47200792"))
+  (text "16 low-profile key switches"
+    (at 308 185.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "252c732d-f093-4bef-9bf7-a0b5d1033e0d"))
+  (text "16 RGB LEDs through the board"
+    (at 308 190.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "655acf4f-6fe6-4ff5-b612-1194c5f90ddb"))
+  (text "LED rail has its own switch"
+    (at 308 195.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1fa5475e-73c4-4271-94c3-ef0fa9a8363f"))
+  (text "4 x M3 legs"
+    (at 38 192.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "247b0aac-831f-4a2c-8f96-26cf55e9639e"))
+  (text "28 mm speaker"
+    (at 38 197.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "8b2afd2e-6a77-4c2f-8bf6-aba72d146002"))
+  (polyline
+    (pts
+      (xy 74 100)
+      (xy 74 119))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "4ba93a93-ff51-4bf1-a545-9bfd327354dd"))
+  (polyline
+    (pts
+      (xy 72.9126 116.7489)
+      (xy 74 119)
+      (xy 75.0874 116.7489))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "564aab6f-4116-4562-8942-24f015ea92c7"))
+  (text "VSYS"
+    (at 75.5 108.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "d1a7ecc4-3649-49ca-b0f1-e855d0851b73"))
+  (polyline
+    (pts
+      (xy 113 135)
+      (xy 170 125))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "c5305daa-f48c-4e25-9cb0-71d9be9ba3dd"))
+  (polyline
+    (pts
+      (xy 167.9707 126.46)
+      (xy 170 125)
+      (xy 167.5948 124.3179))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "61a0b587-84dd-45f7-9ca1-94c0bb7b684f"))
+  (text "3V3, USB D+/D-"
+    (at 143 129 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "46cd0dd5-0313-41ad-bac2-44cbbbf29c31"))
+  (polyline
+    (pts
+      (xy 113 75)
+      (xy 170 100))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "d191bb10-0076-4fd7-a070-311536ebdfce"))
+  (polyline
+    (pts
+      (xy 167.5017 100.0917)
+      (xy 170 100)
+      (xy 168.3752 98.1))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "9576e965-e841-449b-86a3-c342c859de46"))
+  (text "ADC x 5"
+    (at 143 86.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1ee235a4-53b8-494c-b357-7acc2127b43c"))
+  (polyline
+    (pts
+      (xy 248 95)
+      (xy 305 62))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "a5f87766-8a3d-4b13-8aef-aad9e5da82fd"))
+  (polyline
+    (pts
+      (xy 303.5967 64.069)
+      (xy 305 62)
+      (xy 302.507 62.1868))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "9adc0f63-7756-45aa-93ef-f6e50c17dbeb"))
+  (text "SPI"
+    (at 278 77.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "a3c75b63-b061-4e23-a343-90a4935a171a"))
+  (polyline
+    (pts
+      (xy 248 108)
+      (xy 305 100))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "ddc9a978-01b8-480a-86f5-3a36521112ce"))
+  (polyline
+    (pts
+      (xy 302.9219 101.3897)
+      (xy 305 100)
+      (xy 302.6196 99.236))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "db62de3d-a967-4505-907e-f1b9191cb485"))
+  (text "SDMMC"
+    (at 278 103 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "396aab3b-43d6-484c-bd20-1ee9bdd82c14"))
+  (polyline
+    (pts
+      (xy 248 125)
+      (xy 305 140))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "cffee72d-84e3-4cbf-8d2c-9ea4c837af86"))
+  (polyline
+    (pts
+      (xy 302.5463 140.4787)
+      (xy 305 140)
+      (xy 303.0997 138.3755))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "60fc6242-202f-4395-b4f7-8cf8be4f6d84"))
+  (text "I2S, I2C"
+    (at 278 131.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "a8246004-0f18-4ccf-9274-ffdc943d2a51"))
+  (polyline
+    (pts
+      (xy 209 148)
+      (xy 209 174))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "cc54a695-d8f0-403d-89cf-4fe7b5910b40"))
+  (polyline
+    (pts
+      (xy 207.9126 171.7489)
+      (xy 209 174)
+      (xy 210.0874 171.7489))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "b820f56c-27d6-4a4e-a922-37a783eef993"))
+  (polyline
+    (pts
+      (xy 210.0874 150.2511)
+      (xy 209 148)
+      (xy 207.9126 150.2511))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "7497cc59-c5cd-45bb-be6a-699b97b09dfb"))
+  (text "I2C, INT, encoders"
+    (at 210.5 160 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "d7df4d3a-4cd0-414e-bdba-9c46f55e94d7"))
+  (polyline
+    (pts
+      (xy 248 138)
+      (xy 305 190))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "fb6d0978-c838-4a46-9993-940d9e1cfe05"))
+  (polyline
+    (pts
+      (xy 302.6041 189.2862)
+      (xy 305 190)
+      (xy 304.0698 187.6795))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "77c729b0-5e72-4932-be64-11c6c0d26059"))
+  (text "LED data"
+    (at 278 163 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "0b104e52-0e33-493a-a1ad-a0bed8fee48b"))
+  (polyline
+    (pts
+      (xy 305 205)
+      (xy 248 200))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "ae1f4f50-9595-4425-a1cb-b65666bb0524"))
+  (polyline
+    (pts
+      (xy 250.3375 199.1135)
+      (xy 248 200)
+      (xy 250.1475 201.28))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "160f85de-0c62-45d0-9edf-5ba74b0241ac"))
+  (text "PAD1-16"
+    (at 278 201.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "0ec44389-6b9c-4fc9-ac05-ef8f4e920cca"))
+  (text "RETRO GAME PAD 16"
+    (at 35 30 0)
+    (effects
+      (font
+        (size 4 4) bold)
+      (justify left bottom))
+    (uuid "5cbcbfb3-cbab-485e-9559-0b367718d997"))
+  (text "Pad music machine that runs Pyxel: change the .py and it is a game.  Unofficial  (rev 0.1, 2026-12-24)"
+    (at 35 37 0)
+    (effects
+      (font
+        (size 2 2))
+      (justify left bottom))
+    (uuid "2714e060-2580-4803-aa9a-1def9a490413"))
+  (text "Not affiliated with Pyxel or its author. Not built, not tested. No warranty."
+    (at 35 232 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "2cbbb599-a8b6-48e1-9976-2f8b65d4ef86"))
+  (text "Pin numbers and land patterns were read from the makers' datasheets on 2026-12-24."
+    (at 35 237.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "253b69c9-9d21-4ef8-8249-d9743a9a1443"))
+  (text "The LCD pin order is 1 to 1 with the connector: the FPC folds under the panel and its contacts face up (XF2M has contacts on both sides)."
+    (at 35 243 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "cc0965f4-78c2-4b96-9b2a-d8cf391926a1"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

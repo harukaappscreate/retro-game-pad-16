@@ -1,0 +1,649 @@
+diff --git a/build.sh b/build.sh
+index 9d07392..a680206 100755
+--- a/build.sh
++++ b/build.sh
+@@ -1,6 +1,8 @@
+ #!/bin/bash
+ # Build everything: ./build.sh  ->  dist/*.bin
+ #
++# (Changed for RETRO GAME PAD 16, whose firmware/build.sh calls this.)
++#
+ # Needs (README.md says more): Rust with the `esp` toolchain (espup install,
+ # then `source ~/export-esp.sh`), espflash, git, make, gcc and Python 3.
+ #
+@@ -43,7 +45,7 @@ python3 tools/trap-atomics.py lib/pyxel.o
+ echo "== 3. Python"
+ make -C python -f build.mk MPY="$MPY" -j4
+ cp python/build/mpy.o lib/
+-python3 python/mkromfs.py "$MPY" lib/romfs.bin games/star_catcher games/cube_dodge
++python3 python/mkromfs.py "$MPY" lib/romfs.bin roms/*
+ 
+ echo "== 4. The firmware"
+ firmware() { # OUT FEATURES...
+@@ -55,11 +57,21 @@ firmware() { # OUT FEATURES...
+         firmware/target/xtensa-esp32s3-none-elf/release/pyxel-esp32s3 "$out"
+ }
+ mkdir -p dist
+-firmware dist/esp32_pyxel_app_safe.bin --features flash-only
+-firmware dist/esp32_pyxel_app.bin
++rm -f dist/*
+ # Boot program, partition table and program in one file, for a new board.
+-espflash save-image --chip esp32s3 --flash-size 16mb --flash-mode dio --flash-freq 40mhz --merge --skip-padding \
+-    --bootloader firmware/bootloader/bootloader.bin --partition-table firmware/partitions.csv \
+-    firmware/target/xtensa-esp32s3-none-elf/release/pyxel-esp32s3 dist/esp32_pyxel_full.bin
++whole() { # OUT
++    espflash save-image --chip esp32s3 --flash-size 16mb --flash-mode dio --flash-freq 40mhz --merge --skip-padding \
++        --bootloader firmware/bootloader/bootloader.bin --partition-table firmware/partitions.csv \
++        firmware/target/xtensa-esp32s3-none-elf/release/pyxel-esp32s3 "$1"
++}
++firmware dist/retro_game_pad_16_app.bin
++whole dist/retro_game_pad_16_full.bin
++if [ "$1" = test ]; then
++    # For the board that esp32-pyxel was made for (panel ILI9341, none of the
++    # new parts). It has to fit into 3 MB there, so the programs are not in it:
++    # copy the folders of roms/ to its USB drive.
++    python3 python/mkromfs.py "$MPY" lib/romfs.bin
++    firmware dist/test_on_esp32-pyxel_board_app.bin --features ili9341
++fi
+ (cd dist && sha256sum *.bin > SHA256SUMS.txt)
+ ls -l dist
+diff --git a/firmware/Cargo.toml b/firmware/Cargo.toml
+index 940fac1..846cee6 100644
+--- a/firmware/Cargo.toml
++++ b/firmware/Cargo.toml
+@@ -37,6 +37,8 @@ flash-only = []
+ # the buttons. (QEMU has no USB: embassy-usb-synopsys-otg must be replaced by a
+ # stand-in, which is not part of this repository.)
+ qemu = []
++# The panel ILI9341 instead of the ST7789 of this board
++ili9341 = []
+ 
+ [build-dependencies]
+ cc = "1"
+diff --git a/firmware/partitions.csv b/firmware/partitions.csv
+index d4e60bb..82114c1 100644
+--- a/firmware/partitions.csv
++++ b/firmware/partitions.csv
+@@ -1,10 +1,8 @@
+-# ESP32-S3 N16R8 (16 MB flash).
+-# "x68k" holds a FAT16 volume (behind an MBR) with the user's games. The
+-# firmware makes an empty one when it is asked to be a USB drive. (The name is
+-# only a name: the table is the one of esp32-x68k, same author, so that a board
+-# can change between the two by writing the program alone.)
++# RETRO GAME PAD 16: ESP32-S3 N16R8 (16 MB flash).
++# "files" holds a FAT16 volume (behind an MBR) with the user's programs. The
++# firmware makes an empty one when it is asked to be a USB drive.
+ # Name,    Type, SubType, Offset,   Size,     Flags
+ nvs,       data, nvs,     0x9000,   0x6000,
+ phy_init,  data, phy,     0xf000,   0x1000,
+-factory,   app,  factory, 0x10000,  0x300000,
+-x68k,      data, fat,     0x310000, 0xCF0000,
++factory,   app,  factory, 0x10000,  0x500000,
++files,     data, fat,     0x510000, 0xAF0000,
+diff --git a/firmware/src/display.rs b/firmware/src/display.rs
+index 4711360..80d6a38 100644
+--- a/firmware/src/display.rs
++++ b/firmware/src/display.rs
+@@ -1,9 +1,10 @@
+-//! ILI9341 (320x240, SPI).
++//! ST7789VI (320x240, SPI): the panel NHD-2.8-240320AF-CSXP-F.
+ //!
+ //! Copyright (c) 2026 haruka_apps. MIT License.
+ //!
+-//! Wiring (fixed): SCK=GPIO41, MOSI=GPIO42, DC=GPIO2, RESET=GPIO1, CS=GPIO3,
+-//! LED to 3V3 (always on). MISO is not connected.
++//! Wiring (fixed): SCK=GPIO41, MOSI=GPIO42, DC=GPIO2, RESET=GPIO1, CS=GPIO3.
++//! The backlight is GPIO45 (wires.rs). MISO is not connected. With the feature
++//! `ili9341`: the panel of the board that esp32-pyxel was made for.
+ 
+ use crate::messages::Message;
+ use esp_hal::dma::DmaTxBuf;
+@@ -159,24 +160,49 @@ impl<'d> Lcd<'d> {
+         pause(150);
+         self.cmd(0x01, &[]); // software reset
+         pause(150);
+-        self.cmd(0xCB, &[0x39, 0x2C, 0x00, 0x34, 0x02]);
+-        self.cmd(0xCF, &[0x00, 0xC1, 0x30]);
+-        self.cmd(0xE8, &[0x85, 0x00, 0x78]);
+-        self.cmd(0xEA, &[0x00, 0x00]);
+-        self.cmd(0xED, &[0x64, 0x03, 0x12, 0x81]);
+-        self.cmd(0xF7, &[0x20]);
+-        self.cmd(0xC0, &[0x23]);
+-        self.cmd(0xC1, &[0x10]);
+-        self.cmd(0xC5, &[0x3E, 0x28]);
+-        self.cmd(0xC7, &[0x86]);
+-        self.set_rotation(false);
+-        self.cmd(0x3A, &[0x55]); // 16 bits per pixel
+-        self.cmd(0xB1, &[0x00, 0x1F]); // ~61 Hz frame rate
+-        self.cmd(0xB6, &[0x08, 0x82, 0x27]);
+-        self.cmd(0x11, &[]); // sleep out
+-        pause(120);
+-        self.cmd(0x29, &[]); // display on
+-        pause(20);
++        #[cfg(feature = "ili9341")]
++        {
++            self.cmd(0xCB, &[0x39, 0x2C, 0x00, 0x34, 0x02]);
++            self.cmd(0xCF, &[0x00, 0xC1, 0x30]);
++            self.cmd(0xE8, &[0x85, 0x00, 0x78]);
++            self.cmd(0xEA, &[0x00, 0x00]);
++            self.cmd(0xED, &[0x64, 0x03, 0x12, 0x81]);
++            self.cmd(0xF7, &[0x20]);
++            self.cmd(0xC0, &[0x23]);
++            self.cmd(0xC1, &[0x10]);
++            self.cmd(0xC5, &[0x3E, 0x28]);
++            self.cmd(0xC7, &[0x86]);
++            self.set_rotation(false);
++            self.cmd(0x3A, &[0x55]); // 16 bits per pixel
++            self.cmd(0xB1, &[0x00, 0x1F]); // ~61 Hz frame rate
++            self.cmd(0xB6, &[0x08, 0x82, 0x27]);
++            self.cmd(0x11, &[]); // sleep out
++            pause(120);
++            self.cmd(0x29, &[]); // display on
++            pause(20);
++        }
++        #[cfg(not(feature = "ili9341"))]
++        {
++            self.cmd(0x11, &[]); // sleep out
++            pause(120);
++            self.set_rotation(false);
++            self.cmd(0x3A, &[0x55]); // 16 bits per pixel
++            // The numbers of the panel's maker for its own test program.
++            self.cmd(0xB2, &[0x0C, 0x0C, 0x00, 0x33, 0x33]);
++            self.cmd(0xB7, &[0x35]);
++            self.cmd(0xBB, &[0x2B]);
++            self.cmd(0xC0, &[0x2C]);
++            self.cmd(0xC2, &[0x01, 0xFF]);
++            self.cmd(0xC3, &[0x11]);
++            self.cmd(0xC4, &[0x20]);
++            self.cmd(0xC6, &[0x0F]); // 60 Hz
++            self.cmd(0xD0, &[0xA4, 0xA1]);
++            self.cmd(0xE0, &[0xD0, 0x00, 0x05, 0x0E, 0x15, 0x0D, 0x37, 0x43, 0x47, 0x09, 0x15, 0x12, 0x16, 0x19]);
++            self.cmd(0xE1, &[0xD0, 0x00, 0x05, 0x0D, 0x0C, 0x06, 0x2D, 0x44, 0x40, 0x0E, 0x1C, 0x18, 0x16, 0x19]);
++            self.cmd(0x21, &[]); // the other way round, as this kind of panel (IPS) wants it
++            self.cmd(0x29, &[]); // display on
++            pause(20);
++        }
+         self.tone = 0;
+     }
+ 
+@@ -185,7 +211,9 @@ impl<'d> Lcd<'d> {
+     #[cold]
+     #[inline(never)]
+     pub fn set_tone<T: TickHook>(&mut self, tone: u8, hook: &mut T) {
+-        if tone == 0 && self.tone != 0 {
++        if cfg!(not(feature = "ili9341")) {
++            // This panel has the curve of its maker.
++        } else if tone == 0 && self.tone != 0 {
+             // Back to the panel's own curve: only a reset does that.
+             self.init_with_hook(hook);
+         } else if tone != 0 && self.tone == 0 {
+@@ -201,7 +229,11 @@ impl<'d> Lcd<'d> {
+     pub fn set_rotation(&mut self, rotate180: bool) {
+         self.rotate180 = rotate180;
+         // MADCTL: MV (row/column exchange) | BGR, with MX/MY for 180 degrees.
++        #[cfg(feature = "ili9341")]
+         let madctl = if rotate180 { 0x20 | 0x08 | 0xC0 } else { 0x20 | 0x08 };
++        // MV | MY: the panel lies with its flat cable to the left. RGB.
++        #[cfg(not(feature = "ili9341"))]
++        let madctl = if rotate180 { 0x20 | 0x40 } else { 0x20 | 0x80 };
+         self.cmd(0x36, &[madctl]);
+     }
+ 
+diff --git a/firmware/src/main.rs b/firmware/src/main.rs
+index 4ddb18e..7b6c836 100644
+--- a/firmware/src/main.rs
++++ b/firmware/src/main.rs
+@@ -14,16 +14,23 @@
+ 
+ extern crate alloc;
+ 
++mod board;
+ mod display;
+ mod drive;
++mod engine;
+ mod fetch;
+ mod memory;
+ mod messages;
+ mod pad;
++mod parts;
+ mod picture;
+ mod storage;
+ mod trace;
++#[cfg_attr(feature = "qemu", path = "usb_none.rs")]
+ mod usb_composite;
++#[cfg_attr(all(feature = "qemu", not(feature = "ili9341")), path = "fake.rs")]
++#[cfg_attr(feature = "ili9341", path = "no_wires.rs")]
++mod wires;
+ 
+ use alloc::boxed::Box;
+ use alloc::format;
+@@ -32,7 +39,7 @@ use core::fmt::Write as _;
+ use core::mem::MaybeUninit;
+ use core::sync::atomic::{AtomicPtr, AtomicBool, AtomicI32, AtomicU32, AtomicU8, Ordering};
+ use critical_section::Mutex;
+-use display::{Lcd, TickHook as _, H};
++use display::{Lcd, TickHook as _};
+ use esp_hal::clock::CpuClock;
+ use esp_hal::delay::Delay;
+ use esp_hal::gpio::{Input, InputConfig, Level, Output, OutputConfig, Pull};
+@@ -101,9 +108,11 @@ impl core::fmt::Write for Line {
+ 
+ fn console_write(bytes: &[u8]) {
+     #[cfg(feature = "qemu")]
+-    for &b in bytes {
+-        unsafe { (0x6000_0000 as *mut u32).write_volatile(b as u32) };
+-    }
++    critical_section::with(|_| {
++        for &b in bytes {
++            unsafe { (0x6000_0000 as *mut u32).write_volatile(b as u32) };
++        }
++    });
+     if usb_composite::USB_CDC_ACTIVE.load(Ordering::Acquire) {
+         usb_composite::cdc_write(bytes);
+     } else {
+@@ -380,18 +389,16 @@ unsafe extern "C" fn pyxel_port_present(
+         FAKE_MS.fetch_add(200, Ordering::Relaxed); // several updates for each
+     }
+     #[cfg(feature = "qemu")]
+-    if option_env!("DUMP_PICTURES").is_some() {
+-        FAKE_MS.fetch_add(100, Ordering::Relaxed); // the next scene
+-    }
++    let wanted = option_env!("DUMP_PICTURES").unwrap_or("").split(',').any(|v| v.parse() == Ok(n));
+     #[cfg(feature = "qemu")]
+-    if n % 10 == 0 {
++    if n % 10 == 0 || wanted {
+         // To compare two versions.
+         let sum = core::slice::from_raw_parts(dots, (w * h) as usize)
+             .iter()
+             .fold(0u32, |a, &b| (a ^ b as u32).wrapping_mul(0x0100_0193).rotate_left(5));
+         info!("picture {}: {:08x}", n, sum);
+-        // Whole pictures (tools/compare.py): only those with these numbers.
+-        if option_env!("DUMP_PICTURES").is_some() && n >= 40 && n % 30 == 10 {
++        // Whole pictures: DUMP_PICTURES=100,200 when it is built.
++        if wanted {
+             let mut line = Line { buf: [0; LINE_CAP], len: 0 };
+             let _ = write!(line, "\nDUMP {} {} {}", n, w, h);
+             for i in 0..colours as usize {
+@@ -627,7 +634,9 @@ fn poll_buttons(b: &mut Buttons) -> u16 {
+     #[cfg(feature = "qemu")]
+     b.pad.press(robot(PICTURES.load(Ordering::Relaxed)));
+ 
+-    let now = b.pad.take();
++    let page = b.pad.take();
++    board::from_page(page);
++    let now = page | board::gamepad();
+     (b.keys, b.key_buttons) = b.pad.take_keys();
+     let t = port_now_us();
+     if now & pad::BACK == 0 && !down {
+@@ -856,6 +865,12 @@ static IN_GAME: AtomicBool = AtomicBool::new(false);
+ extern "C" fn port_in_game(yes: bool) {
+     IN_GAME.store(yes, Ordering::Relaxed);
+ }
++/// Did the firmware start again by itself, not by the power switch?
++static RESTARTED: AtomicBool = AtomicBool::new(false);
++#[no_mangle]
++extern "C" fn port_restarted() -> bool {
++    RESTARTED.load(Ordering::Relaxed)
++}
+ #[no_mangle]
+ extern "C" fn port_last_word() -> u32 {
+     LAST_WORD.swap(0, Ordering::Relaxed)
+@@ -947,6 +962,7 @@ enum Phase {
+ static LATE: [AtomicU32; 5] = [const { AtomicU32::new(0) }; 5];
+ 
+ struct Core1 {
++    board: board::Board,
+     usb: usb_composite::UsbComposite,
+     phase: Phase,
+     /// When USB was served last, and when there was a computer last.
+@@ -1003,11 +1019,23 @@ impl Core1 {
+         let start = port_now_us();
+         let me = self as *mut Self;
+         MAKING_SOUND.store(me, Ordering::Relaxed);
+-        unsafe { pyxel_port_audio_fill((*me).samples.as_mut_ptr(), CHUNK as u32) };
++        self.samples = [0; CHUNK];
++        if rate != 0 {
++            unsafe { pyxel_port_audio_fill((*me).samples.as_mut_ptr(), CHUNK as u32) };
++        }
+         MAKING_SOUND.store(core::ptr::null_mut(), Ordering::Relaxed);
++        // SAFETY: the lock is held.
++        let engine = unsafe { board::engine() };
++        if engine.busy() {
++            engine.fill(&mut self.samples);
++        }
+         pyxel_port_audio_unlock();
+         SAMPLES.fetch_add(CHUNK as u32, Ordering::Relaxed);
+         let volume = VOLUME.load(Ordering::Relaxed);
++        let rate = engine::RATE;
++        if self.board.has_codec() {
++            self.board.put(&self.samples, volume);
++        }
+         let (mut n, mut peak) = (0, 0);
+         for &s in &self.samples {
+             let s = s as i32 * volume / 100;
+@@ -1023,7 +1051,16 @@ impl Core1 {
+         }
+         PEAK.fetch_max(peak, Ordering::Relaxed);
+         if wanted {
++            // The codec's clock and the computer's are not the same: leave a
++            // frame out, or send one twice, to stay about 20 ms ahead.
++            let ahead = self.usb.pcm_len_frames();
++            if self.board.has_codec() && ahead > 900 {
++                n = n.saturating_sub(2);
++            }
+             self.usb.push_pcm(&self.out[..n]);
++            if self.board.has_codec() && ahead < 400 && n >= 2 {
++                self.usb.push_pcm(&self.out[n - 2..n]);
++            }
+         }
+         let us = (port_now_us() - start) as u32;
+         SOUND_US.fetch_add(us, Ordering::Relaxed);
+@@ -1059,13 +1096,19 @@ impl display::TickHook for Core1 {
+     fn on_tick(&mut self) {
+         self.serve_usb();
+         self.enter(Phase::Lines);
+-        let rate = AUDIO_RATE.load(Ordering::Acquire);
+-        if rate == 0 {
+-            return;
+-        }
+         let now = port_now_us();
++        self.board.tick(now);
++        let rate = AUDIO_RATE.load(Ordering::Acquire);
+         let streaming = usb_composite::USB_AUDIO_STREAMING.load(Ordering::Acquire);
+-        if streaming {
++        if self.board.has_codec() {
++            // It sets the pace, also with nothing to hear.
++            if !streaming {
++                self.usb.clear_pcm();
++            }
++            if !self.board.wants_sound() {
++                return;
++            }
++        } else if streaming {
+             self.made = now;
+             // About 24 ms ahead.
+             if self.usb.pcm_len_frames() >= 768 {
+@@ -1074,7 +1117,7 @@ impl display::TickHook for Core1 {
+         } else {
+             // Nobody listens, but the music has to go on: at the same pace.
+             self.usb.clear_pcm();
+-            let step = CHUNK as u64 * 1_000_000 / rate as u64;
++            let step = CHUNK as u64 * 1_000_000 / engine::RATE as u64;
+             if now > self.made + 100_000 {
+                 self.made = now;
+             }
+@@ -1090,29 +1133,10 @@ impl display::TickHook for Core1 {
+     }
+ }
+ 
+-const CORE1_STACK_SIZE: usize = 8192;
++const CORE1_STACK_SIZE: usize = 12 * 1024;
+ static mut CORE1_STACK: MaybeUninit<Stack<CORE1_STACK_SIZE>> = MaybeUninit::uninit();
+ static mut SCALER: MaybeUninit<picture::Scaler> = MaybeUninit::uninit();
+ 
+-/// Three small squares in the black border below the picture: is there a
+-/// computer, has it opened the serial port (the page with the pad), does it
+-/// fetch the sound?
+-fn show_usb(lcd: &mut Lcd<'_>, hook: &mut Core1) {
+-    const OFF: u16 = 0x3186;
+-    const ON: u16 = 0x07E0;
+-    let status = usb_composite::USB_STATUS.load(Ordering::Relaxed);
+-    static SHOWN: AtomicU32 = AtomicU32::new(0);
+-    let n = SHOWN.fetch_add(1, Ordering::Relaxed);
+-    // Again and again, because a change of the view erases them.
+-    if n % 5 == 0 {
+-        let k = n as usize / 5 % 3;
+-        for i in 0..4 {
+-            lcd.rect(6 + k * 12, H - 14 + i * 2, 8, 2, if status >> k & 1 != 0 { ON } else { OFF });
+-            hook.serve_usb();
+-        }
+-    }
+-}
+-
+ fn core1_main(mut lcd: Box<Lcd<'static>>, mut me: Core1) -> ! {
+     let scaler = unsafe { (*core::ptr::addr_of_mut!(SCALER)).write(picture::Scaler::new()) };
+     loop {
+@@ -1137,7 +1161,6 @@ fn core1_main(mut lcd: Box<Lcd<'static>>, mut me: Core1) -> ! {
+         scaler.draw(&mut lcd, front, view, &mut me);
+         picture::FULL.store(false, Ordering::Release);
+         me.enter(Phase::End);
+-        show_usb(&mut lcd, &mut me);
+         DRAWS.fetch_add(1, Ordering::Relaxed);
+         DRAW_US.fetch_add((port_now_us() - start) as u32, Ordering::Relaxed);
+     }
+@@ -1201,6 +1224,11 @@ unsafe extern "C" fn __exception(cause: u32, frame: *mut u32) {
+             return;
+         }
+     }
++    #[cfg(feature = "qemu")]
++    if cause == ILLEGAL && fake_fpu::does(pc, frame.add(38)) {
++        frame.write(pc + 3);
++        return;
++    }
+     if cause == SYSCALL && frame.add(A0 + 2).read() == 0 {
+         frame.write(pc + 3);
+     } else {
+@@ -1208,6 +1236,9 @@ unsafe extern "C" fn __exception(cause: u32, frame: *mut u32) {
+     }
+ }
+ 
++#[cfg(feature = "qemu")]
++mod fake_fpu;
++
+ /// Does the replaced instruction (see `__exception`) do its work on a word in
+ /// PSRAM? This is `s32c1i a9, a8, 0` after trap-atomics.py.
+ unsafe fn test_atomics(word: *mut u32) -> bool {
+@@ -1241,7 +1272,7 @@ fn main() -> ! {
+     let reason = reset_reason(Cpu::ProCpu);
+     let (starts, ended_at, panic_line) = trace::begin();
+     let wish = drive::take_request();
+-    info!("pyxel-esp32s3 {} start (reset_reason={:?})", env!("CARGO_PKG_VERSION"), reason);
++    info!("RETRO GAME PAD 16, esp32-pyxel {} start (reset_reason={:?})", env!("CARGO_PKG_VERSION"), reason);
+     info!("start {} since power on, the one before ended at step {:02X} (panic: line {})", starts, ended_at, panic_line);
+ 
+     unsafe {
+@@ -1267,6 +1298,9 @@ fn main() -> ! {
+     let mut lcd = Box::new(Lcd::new(spi, dc, rst, tx_a, tx_b));
+     lcd.init();
+     lcd.fill(BLUE);
++    // The backlight; wires.rs dims it later.
++    #[cfg(not(feature = "ili9341"))]
++    core::mem::forget(Output::new(peripherals.GPIO45, Level::High, OutputConfig::default()));
+     for (i, n) in [starts, reason.map_or(0, |r| r as u32), ended_at].into_iter().enumerate() {
+         trace::show(&mut lcd, 16 + i * 44, 176, n, 0xFFFF, BLUE);
+     }
+@@ -1305,6 +1339,7 @@ fn main() -> ! {
+     info!("quick 1/x of the FPU: off by {:e} at most", unsafe { pyxel_tri_check() });
+     let boot = Input::new(peripherals.GPIO0, InputConfig::default().with_pull(Pull::Up));
+     let want_drive = wish == drive::Wish::Drive || (boot.is_low() && !cfg!(feature = "qemu"));
++    RESTARTED.store(wish != drive::Wish::Nothing, Ordering::Relaxed);
+     LAST_WORD.store(
+         match wish {
+             drive::Wish::NoMemory => 1,
+@@ -1357,6 +1392,32 @@ fn main() -> ! {
+         (*core::ptr::addr_of_mut!(BUTTONS)).boot_down = boot.is_low();
+         (*core::ptr::addr_of_mut!(BUTTONS)).boot = Some(boot);
+     }
++    #[cfg(not(any(feature = "qemu", feature = "ili9341")))]
++    let pins = wires::Pins {
++        i2c: (peripherals.I2C0, peripherals.GPIO39, peripherals.GPIO40),
++        key_int: peripherals.GPIO38,
++        knobs: (peripherals.PCNT, peripherals.GPIO14, peripherals.GPIO21, peripherals.GPIO47, peripherals.GPIO48),
++        adc: (
++            peripherals.ADC1,
++            peripherals.GPIO4,
++            peripherals.GPIO5,
++            peripherals.GPIO6,
++            peripherals.GPIO7,
++            peripherals.GPIO8,
++            peripherals.GPIO9,
++        ),
++        lights: (peripherals.SPI3, peripherals.DMA_CH2, peripherals.GPIO46),
++        // SAFETY: it is only an output that stayed high.
++        backlight: (peripherals.LEDC, unsafe { esp_hal::peripherals::GPIO45::steal() }),
++        sound: (
++            peripherals.I2S0,
++            peripherals.DMA_CH1,
++            peripherals.GPIO15,
++            peripherals.GPIO16,
++            peripherals.GPIO17,
++            peripherals.GPIO18,
++        ),
++    };
+     let (usb_fs, usb_dp, usb_dm) = (peripherals.USB_FS, peripherals.GPIO20, peripherals.GPIO19);
+     let mut cpu_control = CpuControl::new(peripherals.CPU_CTRL);
+     // SAFETY: a stack needs no first value.
+@@ -1364,12 +1425,20 @@ fn main() -> ! {
+     let _core1 = cpu_control
+         .start_app_core(stack, move || {
+             enable_fpu();
++            #[cfg(not(any(feature = "qemu", feature = "ili9341")))]
++            let wires = wires::Wires::new(pins);
++            #[cfg(all(feature = "qemu", not(feature = "ili9341")))]
++            let wires = wires::Wires::new();
++            #[cfg(feature = "ili9341")]
++            let wires = wires::Wires;
++            let board = board::Board::new(wires);
+             usb_composite::USB_CDC_ACTIVE.store(true, Ordering::Release);
+             let before = usb_composite::other_device_off();
+             let usb = usb_composite::UsbComposite::new(Usb::new_fs(usb_fs, usb_dp, usb_dm));
+             usb_composite::other_device_done(before);
+             let now = port_now_us();
+             core1_main(lcd, Core1 {
++                board,
+                 usb,
+                 phase: Phase::Idle,
+                 served: now,
+diff --git a/python/build.mk b/python/build.mk
+index 200e135..fa04ed4 100644
+--- a/python/build.mk
++++ b/python/build.mk
+@@ -18,7 +18,7 @@ CFLAGS += $(INC) -Wall -Wno-unused-function -std=gnu99 -O2 -DNDEBUG -fsingle-pre
+     -DESP_PLATFORM -mlongcalls -mtext-section-literals -fdata-sections -ffunction-sections -fno-common -fno-builtin-calloc -ffile-prefix-map=$(TOP)=micropython -ffile-prefix-map=$(CURDIR)=python
+ CSUPEROPT = -O2
+ 
+-SRC_C = port.c modboard.c modmore.c modvec.c modphys.c vfs_bridge.c \
++SRC_C = port.c modboard.c modpad16.c modmore.c modvec.c modphys.c vfs_bridge.c \
+     shared/runtime/pyexec.c shared/runtime/interrupt_char.c shared/runtime/stdout_helpers.c \
+     shared/readline/readline.c shared/runtime/sys_stdio_mphal.c shared/timeutils/timeutils.c
+ SRC_S = setjmp.S
+diff --git a/python/modboard.c b/python/modboard.c
+index b1b42b5..f8eb32c 100644
+--- a/python/modboard.c
++++ b/python/modboard.c
+@@ -147,7 +147,13 @@ uint32_t port_psram_free(void);
+ static mp_obj_t b_psram_free(void) { return mp_obj_new_int(port_psram_free()); }
+ static MP_DEFINE_CONST_FUN_OBJ_0(b_psram_free_obj, b_psram_free);
+ 
++// Did the firmware start by itself (an error, the USB drive), not by the power?
++bool port_restarted(void);
++static mp_obj_t b_restarted(void) { return mp_obj_new_bool(port_restarted()); }
++static MP_DEFINE_CONST_FUN_OBJ_0(b_restarted_obj, b_restarted);
++
+ static const mp_rom_map_elem_t table[] = {
++    { MP_ROM_QSTR(MP_QSTR_restarted), MP_ROM_PTR(&b_restarted_obj) },
+     { MP_ROM_QSTR(MP_QSTR_last_word), MP_ROM_PTR(&b_last_word_obj) },
+     { MP_ROM_QSTR(MP_QSTR_in_game), MP_ROM_PTR(&b_in_game_obj) },
+     { MP_ROM_QSTR(MP_QSTR_psram_free), MP_ROM_PTR(&b_psram_free_obj) },
+diff --git a/python/modules/launcher.py b/python/modules/launcher.py
+index 5eff29f..d073e2d 100644
+--- a/python/modules/launcher.py
++++ b/python/modules/launcher.py
+@@ -17,6 +17,7 @@ import sys
+ import vfs
+ 
+ import _board
++import _pad16
+ import _pyxel
+ import _pyxelmore
+ import more_builtins
+@@ -71,10 +72,8 @@ def find_games(place):
+         games = _files(place)
+     except OSError as e:
+         print("USB drive:", e)
+-    games.append(("CUBE DASH", "C", "c", None))
+-    for n in sorted(os.listdir("/rom")):
+-        if n.endswith(".romfs"):
+-            games.append((_title(n[:-6]), "PYTHON", "rom", "/rom/" + n))
++    # Those in the firmware first: 1_name.romfs, 2_name.romfs, ...
++    games[:0] = [(_title(n[2:-6]), "", "rom", "/rom/" + n) for n in sorted(os.listdir("/rom"))]
+     games.append(("PUT IN GAMES (USB DRIVE)", ">", "drive", None))
+     return games
+ 
+@@ -126,6 +125,7 @@ def _run(kind, path):
+             vfs.umount(place)
+         except OSError:
+             pass
++    _pad16.leave()
+     gc.collect()
+     _pyxelmore.release()
+     print("launcher: game ended; large stack used:", _board.large_stack_used(), "B")
+@@ -149,6 +149,7 @@ class Launcher:
+         self.flash = 0
+         self.t = 0
+         self.chosen = None
++        _pad16.lights(_dark)
+ 
+     def update(self):
+         px = self.px
+@@ -160,6 +161,12 @@ class Launcher:
+                 _pyxel.quit()  # ends run(); boot() starts the game
+             return
+         n = len(self.games)
++        # A pad starts the program with its number.
++        hit = _pad16.poll()[1] if self.t > 5 else 0
++        for k in range(min(n, 16)):
++            if hit >> k & 1 and self.games[k][2] != "folder":
++                self.sel, self.flash = k, 6
++                return
+         if px.btnp(px.KEY_DOWN, 12, 4):
+             self.sel = (self.sel + 1) % n
+             self.error = None
+@@ -183,7 +190,7 @@ class Launcher:
+         px = self.px
+         px.cls(1)
+         px.rect(0, 0, W, 11, 5)
+-        px.text(4, 3, "PYXEL ON ESP32-S3", 7)
++        px.text(4, 3, "RETRO GAME PAD 16", 7)
+         px.text(W - 44, 3, "UNOFFICIAL", 6)
+         y0 = LIST_Y
+         rows = ROWS
+@@ -203,12 +210,13 @@ class Launcher:
+             hi = top + k == self.sel
+             if hi:
+                 px.rect(2, y, W - 4, ROW_H - 1, 10 if self.flash % 2 else 12)
+-            px.text(6, y + 2, _clip(name, 26), 0 if hi else 7)
++            px.text(6, y + 2, "%d" % (top + k + 1), 0 if hi else 6)
++            px.text(18, y + 2, _clip(name, 24), 0 if hi else 7)
+             px.text(W - 6 - len(info) * 4, y + 2, info, 1 if hi else 13)
+         px.rect(0, H - 17, W, 17, 5)
+         kind = self.games[self.sel][2]
+-        px.text(4, H - 15, {"drive": "COPY FOLDERS FROM YOUR COMPUTER", "folder": "UP/DOWN: SELECT   A: OPEN"}.get(kind, "UP/DOWN: SELECT   A: START"), 7)
+-        px.text(4, H - 8, "IN A GAME, HOLD BACK: THIS LIST", 6)
++        px.text(4, H - 15, {"drive": "COPY FOLDERS FROM YOUR COMPUTER", "folder": "UP/DOWN: SELECT   A: OPEN"}.get(kind, "UP/DOWN + A, OR HIT A PAD"), 7)
++        px.text(4, H - 8, ("LATER, HOLD EDIT: THIS LIST", "OLD AND NEW BATTERIES MIXED", "BATTERIES ARE LOW", "BATTERIES ARE EMPTY", "TOO HOT: LET IT COOL DOWN")[_pad16.power()[0]], 6)
+         if self.flash:
+             px.rect(50, 48, 60, 17, 0)
+             px.rectb(50, 48, 60, 17, 7)
+@@ -216,6 +224,7 @@ class Launcher:
+ 
+ 
+ usb = None
++_dark = [0x181818] * 4 + [0] * 12        # four programs, four lights
+ try:
+     usb = ramfs.RamFs(vfs.VfsFat(_board.files))
+     vfs.mount(usb, "/usb")
+@@ -226,6 +235,13 @@ except OSError as e:
+ def boot():
+     error = (None, ["NOT ENOUGH MEMORY FOR THAT GAME"], ["THAT GAME STOPPED INSIDE PYXEL"])[_board.last_word()]
+     place, sel = "/usb", 0
++    if error is None and not _board.restarted():
++        # After power on: the music machine at once.
++        g = find_games(place)[0]
++        if g[2] == "rom":
++            _board.in_game(True)
++            error = run_game(g[2], g[3])
++            _board.in_game(False)
+     while True:
+         app = Launcher(place, sel, error)
+         _pyxel.run(app.update, app.draw)

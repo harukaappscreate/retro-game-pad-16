@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETRO GAME PAD 16</title>
+<meta name="description" content="A 16-pad music machine for Pyxel. Play it in the browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="desk">
+    <div id="board">
+      <img id="pcb" src="pcb.webp" alt="The front of the RETRO GAME PAD 16 circuit board" draggable="false">
+      <svg id="parts" viewBox="0 0 190 126" aria-hidden="true"></svg>
+      <div id="controls"></div>
+      <div id="lcd"><div id="pyxel-screen"></div><p id="wait" hidden>Loading the sounds</p></div>
+    </div>
+    <div id="carts" role="group" aria-label="Program"></div>
+    <p id="how" aria-live="polite"></p>
+  </div>
+
+  <section id="card">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+    <div lang="en">
+      <h1>Hit a pad. It is an instrument.</h1>
+      <p>This page draws the board and runs its program, a <a href="https://github.com/kitao/pyxel">Pyxel</a> script, in the screen. The board itself is a design; nothing has been manufactured yet.</p>
+      <dl>
+        <div><dt>Hear the song</dt><dd>Press <b>PLAY</b>. Patterns 1 to 4 are already filled in.</dd></div>
+        <div><dt>Play along</dt><dd><b>BANK A</b> is drums, <b>B</b> is chip tones, <b>C</b> is game sounds. Slide across the pads, or use several fingers.</dd></div>
+        <div><dt>Keep what you play</dt><dd>Press <b>REC</b> while it plays. Your hits land on the nearest of 16 steps and repeat.</dd></div>
+        <div><dt>Sample your voice</dt><dd>Press <b>BANK D</b>, then <b>REC</b>. Hold a pad and speak. <b>Y</b> spreads that sound over all 16 pads as notes. The recording stays in this page.</dd></div>
+        <div><dt>Edit by hand</dt><dd>Hit a sound, press <b>EDIT</b>, and the 16 pads become the 16 steps. <b>DEL</b> erases a sound from the pattern; hold it to empty the pattern.</dd></div>
+        <div><dt>Bend it</dt><dd>Turn <b>FX 1</b> for pitch and <b>FX 2</b> for tempo. Press a knob to switch it to tone or echo. Hold <b>A</b> to stutter. <b>X</b> changes the screen.</dd></div>
+        <div><dt>Make it a game machine</dt><dd>The buttons under the board swap <b>main.py</b>. The same pads, knobs and lights then belong to a game.</dd></div>
+        <div><dt>Go further</dt><dd>Left and right on the D-pad pick a pattern, up and down set how many play in turn. <b>LOOP</b> repeats a pad while you hold it, <b>ONE SHOT</b> goes back, <b>B</b> stops everything.</dd></div>
+      </dl>
+      <p class="keys">Keyboard: pads <kbd>Q</kbd> to <kbd>I</kbd> and <kbd>A</kbd> to <kbd>K</kbd>. <kbd>Space</kbd> PLAY, <kbd>Enter</kbd> REC, <kbd>1</kbd> to <kbd>4</kbd> banks, <kbd>Z</kbd> ONE SHOT, <kbd>X</kbd> LOOP, <kbd>C</kbd> EDIT, <kbd>V</kbd> DEL, <kbd>N</kbd> A, <kbd>M</kbd> B, <kbd>,</kbd> X, <kbd>.</kbd> Y, <kbd>[</kbd> <kbd>]</kbd> FX 1, <kbd>-</kbd> <kbd>=</kbd> FX 2, <kbd>5</kbd> <kbd>6</kbd> press the knobs.</p>
+      <p class="small">An unofficial device for Pyxel, not affiliated with Pyxel or its author. MIT License, © 2026 haruka_apps. Every sound is calculated when it starts; there are no sample files.</p>
+    </div>
+    <div lang="ja" hidden>
+      <h1>パッドを叩くと、鳴ります。</h1>
+      <p>このページは基板の絵を描き、その液晶の中で本体のプログラム（<a href="https://github.com/kitao/pyxel">Pyxel</a> のスクリプト）を動かしています。基板は設計だけで、まだ製造していません。</p>
+      <dl>
+        <div><dt>曲を聞く</dt><dd><b>PLAY</b> を押します。パターン 1〜4 には最初から曲が入っています。</dd></div>
+        <div><dt>いっしょに叩く</dt><dd><b>BANK A</b> はドラム、<b>B</b> はチップ音、<b>C</b> はゲームの音です。パッドの上をなぞっても、何本もの指で叩いても鳴ります。</dd></div>
+        <div><dt>叩いた音を残す</dt><dd>演奏中に <b>REC</b> を押します。叩いた音は 16 拍のいちばん近い所に入り、くり返し鳴ります。</dd></div>
+        <div><dt>自分の声を録る</dt><dd><b>BANK D</b>、<b>REC</b> の順に押し、パッドを押したまま話します。<b>Y</b> を押すと、その声が 16 個のパッドに音階で並びます。録音はこのページの外に出ません。</dd></div>
+        <div><dt>手で打ち込む</dt><dd>音を 1 つ鳴らして <b>EDIT</b> を押すと、16 個のパッドが 16 拍になります。<b>DEL</b> はその音をパターンから消します。長押しでパターンを空にします。</dd></div>
+        <div><dt>音を曲げる</dt><dd><b>FX 1</b> を回すと高さ、<b>FX 2</b> を回すと速さが変わります。つまみを押すと、音色と、やまびこに切り替わります。<b>A</b> を押している間は音がつまずきます。<b>X</b> で画面が変わります。</dd></div>
+        <div><dt>ゲーム機にする</dt><dd>基板の下のボタンで <b>main.py</b> を差し替えます。同じパッド・つまみ・光が、ゲームのものになります。</dd></div>
+        <div><dt>もっと使う</dt><dd>十字キーの左右でパターンを選び、上下で順に鳴らす数を決めます。<b>LOOP</b> は押している間くり返し、<b>ONE SHOT</b> で元に戻り、<b>B</b> で全部止まります。</dd></div>
+      </dl>
+      <p class="keys">キーボード：パッドは <kbd>Q</kbd>〜<kbd>I</kbd> と <kbd>A</kbd>〜<kbd>K</kbd>。<kbd>Space</kbd> PLAY、<kbd>Enter</kbd> REC、<kbd>1</kbd>〜<kbd>4</kbd> バンク、<kbd>Z</kbd> ONE SHOT、<kbd>X</kbd> LOOP、<kbd>C</kbd> EDIT、<kbd>V</kbd> DEL、<kbd>N</kbd> A、<kbd>M</kbd> B、<kbd>,</kbd> X、<kbd>.</kbd> Y、<kbd>[</kbd> <kbd>]</kbd> FX 1、<kbd>-</kbd> <kbd>=</kbd> FX 2、<kbd>5</kbd> <kbd>6</kbd> つまみを押す。</p>
+      <p class="small">Pyxel 用の非公式の機械です。Pyxel とその作者とは関係ありません。MIT License、© 2026 haruka_apps。音はすべて起動時に計算して作っていて、録音の素材は使っていません。</p>
+    </div>
+  </section>
+</main>
+<script src="board.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kitao/pyxel@v3.0.8/wasm/pyxel.js"></script>
+<pyxel-run name="main.py" packages="numpy"></pyxel-run>
+</body>
+</html>

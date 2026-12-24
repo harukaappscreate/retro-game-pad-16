@@ -1,0 +1,194 @@
+(footprint "SK6812MINI-E_reverse"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "SK6812MINI-E mounted from the back, light goes through a 3.6x3.2 mm cutout")
+  (attr smd)
+  (fp_text reference "REF**"
+    (at 0 -2.8)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 869798d7-e3ca-4c03-aee4-8bc6244aead3))
+  (fp_text value "SK6812MINI-E_reverse"
+    (at 0 2.8)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp fbe27a01-974c-4ff1-9bcb-511748656812))
+  (pad "1" smd roundrect
+    (at 2.82 -0.75)
+    (size 1.4 0.82)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp a55c81fc-f001-4ddd-bbf3-cac262133a22))
+  (pad "2" smd roundrect
+    (at 2.82 0.75)
+    (size 1.4 0.82)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp ccb0e184-e083-4b54-a380-33a57544b79c))
+  (pad "3" smd roundrect
+    (at -2.82 0.75)
+    (size 1.4 0.82)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 22ea0ec4-f109-49e9-b3e7-a4ab18539bc2))
+  (pad "4" smd roundrect
+    (at -2.82 -0.75)
+    (size 1.4 0.82)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 51759bc8-a21f-4775-a785-05f8971ebdad))
+  (fp_line
+    (start -1.4 -1.6)
+    (end 1.4 -1.6)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp 2895cbd4-ad42-4d2f-a168-97bd4ab2ecfd))
+  (fp_line
+    (start 1.8 -1.2)
+    (end 1.8 1.2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp c797194d-bf8b-474e-a873-591ce4d72c27))
+  (fp_line
+    (start 1.4 1.6)
+    (end -1.4 1.6)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp fe257a96-b0e9-4a5b-9e57-8739defbe7b6))
+  (fp_line
+    (start -1.8 1.2)
+    (end -1.8 -1.2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp c899c0d5-530b-472d-bbb1-70cba799e534))
+  (fp_arc
+    (start 1.4 -1.6)
+    (mid 1.6828 -1.4828)
+    (end 1.8 -1.2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp 2b08d0ea-b035-4e28-8e21-aec32bafa7dd))
+  (fp_arc
+    (start 1.8 1.2)
+    (mid 1.6828 1.4828)
+    (end 1.4 1.6)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp 0db811ff-e0ec-4df7-a306-b40ac5bc2582))
+  (fp_arc
+    (start -1.4 1.6)
+    (mid -1.6828 1.4828)
+    (end -1.8 1.2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp 99e05436-f418-4778-b0e4-a68fce686352))
+  (fp_arc
+    (start -1.8 -1.2)
+    (mid -1.6828 -1.4828)
+    (end -1.4 -1.6)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "Edge.Cuts")
+    (tstamp 8df6dee3-b77c-47e5-b970-91338c85db2d))
+  (fp_line
+    (start -1.6 -1.4)
+    (end 1.6 -1.4)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 7e079865-4705-49aa-959d-a03c3bcbe8b6))
+  (fp_line
+    (start 1.6 -1.4)
+    (end 1.6 1.4)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp c0b8ae20-dc7b-4067-8476-35efc82d705d))
+  (fp_line
+    (start 1.6 1.4)
+    (end -1.6 1.4)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp f5d8fbb4-5f02-4cc6-896d-4d994c382f0d))
+  (fp_line
+    (start -1.6 1.4)
+    (end -1.6 -1.4)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 51049fd3-415e-49ef-8e8a-db55ab392649))
+  (fp_line
+    (start -3.75 -1.9)
+    (end 3.75 -1.9)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 077b0e9f-995a-46fa-9176-abfb10260a22))
+  (fp_line
+    (start 3.75 -1.9)
+    (end 3.75 1.9)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp cf5dbea4-86ac-48f1-bb36-e7ddf5894069))
+  (fp_line
+    (start 3.75 1.9)
+    (end -3.75 1.9)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp eff1a8ff-56ce-42ba-934c-3d1aef7101fd))
+  (fp_line
+    (start -3.75 1.9)
+    (end -3.75 -1.9)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp db95aa9c-4399-4e8c-8e4f-ff8967e27a13))
+  (fp_line
+    (start -3.7 1.35)
+    (end -3.7 1.75)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS")
+    (tstamp baea24ab-e89e-4761-aa21-78d1898ebcd6))
+  (fp_line
+    (start -3.7 1.75)
+    (end -2.6 1.75)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS")
+    (tstamp 806e9fd7-0d82-4ec3-849c-90e5096f97ab)))

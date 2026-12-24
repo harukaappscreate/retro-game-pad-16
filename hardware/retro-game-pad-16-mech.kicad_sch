@@ -1,0 +1,1176 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "b88224a0-0f34-4964-8a4d-dcc78cd642c4")
+  (paper "A4")
+  (title_block
+    (title "RETRO GAME PAD 16 - Mechanical")
+    (date "2026-12-24")
+    (rev "0.1")
+    (company "haruka_apps")
+    (comment 1 "Unofficial device for Pyxel - not built, not tested")
+    (comment 2 "License: MIT (c) 2026 haruka_apps"))
+  (lib_symbols
+    (symbol "Mechanical:MountingHole_Pad"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H"
+        (at 0 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MountingHole_Pad"
+        (at 0 4.445 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Mounting Hole with connection"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*Pad*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "MountingHole_Pad_0_1"
+        (circle
+          (center 0 1.27)
+          (radius 1.27)
+          (stroke
+            (width 1.27)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "MountingHole_Pad_1_1"
+        (pin input line
+          (at 0 -2.54 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:GND"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line
+          (at 0 0 270)
+          (length 0) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Mechanical:MountingHole"
+      (pin_names
+        (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MountingHole"
+        (at 0 3.175 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Mounting Hole without connection"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "MountingHole_0_1"
+        (circle
+          (center 0 0)
+          (radius 1.27)
+          (stroke
+            (width 1.27)
+            (type default))
+          (fill
+            (type none)))))
+    (symbol "power:PWR_FLAG"
+      (power)
+      (pin_numbers hide)
+      (pin_names
+        (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#FLG"
+        (at 0 1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "PWR_FLAG"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "flag power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "PWR_FLAG_0_0"
+        (pin power_out line
+          (at 0 0 90)
+          (length 0)
+          (name "pwr"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "PWR_FLAG_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy -1.016 1.905)
+            (xy 0 2.54)
+            (xy 1.016 1.905)
+            (xy 0 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))))
+  (text "Legs and speaker. The flags below only tell the rule check where power comes from"
+    (at 24.86 35.48 0)
+    (effects
+      (font
+        (size 1.6 1.6) bold)
+      (justify left bottom))
+    (uuid "57d9dc1b-571c-4435-892c-95b0a01d3aec"))
+  (polyline
+    (pts
+      (xy 22.86 30.48)
+      (xy 172.61 30.48)
+      (xy 172.61 58.08)
+      (xy 22.86 58.08)
+      (xy 22.86 30.48))
+    (stroke
+      (width 0.15)
+      (type dash))
+    (uuid "b529e04f-c78f-4658-963c-83cbf3dd479c"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 30.48 41.91 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "5d28882a-a9a3-4ef0-a055-d1c344df2659")
+    (property "Reference" "H1"
+      (at 31.75 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M3 leg"
+      (at 31.75 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad"
+      (at 30.48 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 30.48 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3e2cc648-341b-4c00-98d9-82fe33c61c1b"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "H1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 30.48 44.45)
+      (xy 30.48 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e9e7f4a3-dd85-42c6-a9df-6102c5c6c6c8"))
+  (symbol
+    (lib_id "power:GND")
+    (at 30.48 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "c7c9f9ac-47c7-44b1-9198-0508b3e7c54b")
+    (property "Reference" "#PWR_MECH_01"
+      (at 30.48 52.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 30.48 50.79 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 30.48 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 30.48 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "fbe7e7aa-fb4c-478c-90e7-3993a8c3b96b"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#PWR_MECH_01")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 49.53 41.91 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "3ad250bf-d2a3-4ef9-af37-3c01ad3c65e9")
+    (property "Reference" "H2"
+      (at 50.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M3 leg"
+      (at 50.8 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad"
+      (at 49.53 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 49.53 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "941ef691-e1e1-4448-aa02-f605514106c4"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "H2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 49.53 44.45)
+      (xy 49.53 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5caf44a9-edf4-4852-8c08-d63dc29a9fbb"))
+  (symbol
+    (lib_id "power:GND")
+    (at 49.53 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "24939a91-0753-4b92-b976-75ae83de27f3")
+    (property "Reference" "#PWR_MECH_02"
+      (at 49.53 52.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 49.53 50.79 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 49.53 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 49.53 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4ae0a41d-bacc-4d69-95df-0686829c75ac"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#PWR_MECH_02")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 67.31 41.91 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "422bd858-ec35-43ec-8fbf-4924324fe4ac")
+    (property "Reference" "H3"
+      (at 68.58 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M3 leg"
+      (at 68.58 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad"
+      (at 67.31 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 67.31 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "02ca9733-09bd-498c-b16e-92fb58ad7ea3"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "H3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 67.31 44.45)
+      (xy 67.31 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a42719cd-0e91-41b2-bb96-58f12487d89d"))
+  (symbol
+    (lib_id "power:GND")
+    (at 67.31 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "b48889cc-ba96-4272-9d22-79bffbdde0fd")
+    (property "Reference" "#PWR_MECH_03"
+      (at 67.31 52.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 67.31 50.79 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 67.31 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 67.31 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "226da5c6-c07a-4020-8a2b-88347e7ad2e7"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#PWR_MECH_03")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 85.09 41.91 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "ceffdf43-2429-4cb1-8c9a-b996c8ee7ac6")
+    (property "Reference" "H4"
+      (at 86.36 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M3 leg"
+      (at 86.36 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad"
+      (at 85.09 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 85.09 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "fcd79848-f003-474a-a67c-a16bc581cf5d"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "H4")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 85.09 44.45)
+      (xy 85.09 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fa20d1e3-491a-4641-a092-497a07a1399f"))
+  (symbol
+    (lib_id "power:GND")
+    (at 85.09 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "9a02664b-fba7-4dee-a17f-a4322a2dea5f")
+    (property "Reference" "#PWR_MECH_04"
+      (at 85.09 52.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 85.09 50.79 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 85.09 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 85.09 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4456404d-ec2a-42cc-b1e1-93a40170d068"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#PWR_MECH_04")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 106.68 46.99 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4a6783fc-64db-4359-a791-0c603fe7420d")
+    (property "Reference" "LS1"
+      (at 110.49 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "Speaker 28mm (glued)"
+      (at 110.49 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "NeoParts:Speaker_28mm_outline"
+      (at 106.68 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 106.68 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "28 mm 8 ohm 1 W"
+      (at 106.68 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "LS1")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 33.02 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "ea7b31ca-1604-4c7d-81f1-e6a0584c6a41")
+    (property "Reference" "#FLG01"
+      (at 33.02 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 33.02 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 33.02 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 33.02 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "53042fde-9c13-4ad1-9c07-354f24b8ad5d"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG01")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 33.02 71.12)
+      (xy 33.02 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4aeb816f-8020-434c-89fa-82bc841900df"))
+  (symbol
+    (lib_id "power:GND")
+    (at 33.02 73.66 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "523c4245-c81f-4dd9-a5ee-c2d24290c320")
+    (property "Reference" "#PWR_MECH_05"
+      (at 33.02 79.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 33.02 77.46 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 33.02 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 33.02 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "120f4d3c-92f4-4dc3-95f3-67d083f87a07"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#PWR_MECH_05")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 58.42 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "73e556c4-69d3-43ec-9a16-c150d5f3b288")
+    (property "Reference" "#FLG02"
+      (at 58.42 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 58.42 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 58.42 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 58.42 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e8535cac-34c4-48be-a650-fca6ebc5c002"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG02")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 58.42 71.12)
+      (xy 58.42 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "66bbb1ff-b4c4-4e1a-bc6f-964d0e605501"))
+  (global_label "VBUS_USB"
+    (shape bidirectional)
+    (at 58.42 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d562edd7-3f17-4ba4-9d01-ef9479b13887")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 86.36 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "25808aa0-466b-41b0-8d36-90007a2bd39b")
+    (property "Reference" "#FLG03"
+      (at 86.36 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 86.36 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 86.36 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 86.36 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e6b0ccf3-97df-4c9f-93db-97624e67df61"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG03")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 86.36 71.12)
+      (xy 86.36 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "14f8f116-4f6a-44e9-a250-689bf94cc9ce"))
+  (global_label "VBUS"
+    (shape bidirectional)
+    (at 86.36 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c29be928-4c2c-4309-88d7-810c923b616b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 86.36 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 111.76 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "66c0e2e1-1e1f-4767-a25d-1bdb56d6abd2")
+    (property "Reference" "#FLG04"
+      (at 111.76 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 111.76 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 111.76 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 111.76 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4ea629f5-60f3-429d-aad9-7e56af9cb4b4"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG04")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 111.76 71.12)
+      (xy 111.76 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "51296ef2-12ec-4b58-88c5-eb084932be0d"))
+  (global_label "BAT_SW"
+    (shape bidirectional)
+    (at 111.76 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8d4d4ab4-2988-4a30-bead-0262058218c7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 111.76 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 139.7 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "7d831d9c-9c93-472d-b643-2c4955f7594a")
+    (property "Reference" "#FLG05"
+      (at 139.7 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 139.7 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 139.7 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 139.7 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "97446598-8ce1-4985-8b45-5ff2398b7cb8"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG05")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 139.7 71.12)
+      (xy 139.7 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4420a24b-fb1f-49e2-a036-bb0a5dca2211"))
+  (global_label "BAT_RAW"
+    (shape bidirectional)
+    (at 139.7 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "184f8d39-a0ed-463b-a699-eac149d8c0e1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 139.7 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 167.64 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "31dd3c75-d568-4977-a563-0c5a6dfa4f87")
+    (property "Reference" "#FLG06"
+      (at 167.64 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 167.64 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 167.64 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 167.64 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5667c998-8ec2-4475-9a9b-efc9b33933d2"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG06")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 167.64 71.12)
+      (xy 167.64 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5f451b70-6125-41bb-9e15-82eee22dd4ea"))
+  (global_label "3V3"
+    (shape bidirectional)
+    (at 167.64 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "cd1b389c-ee4a-4da7-8106-cd789555e05c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 167.64 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 193.04 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "788ddfa7-f2fb-4bcd-8957-64c2b0c6a1f9")
+    (property "Reference" "#FLG07"
+      (at 193.04 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 193.04 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 193.04 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 193.04 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ac26aeb3-7f94-4c20-b21a-6a7f2c211131"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG07")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 193.04 71.12)
+      (xy 193.04 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "00d0c35f-3420-47b3-aa48-a9ab00dc42b2"))
+  (global_label "5V_LED"
+    (shape bidirectional)
+    (at 193.04 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e7977b81-754b-4139-827d-6d0a8107262d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 193.04 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 220.98 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "9f7907c4-468e-4232-8c9f-071918749031")
+    (property "Reference" "#FLG08"
+      (at 220.98 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 220.98 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 220.98 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 220.98 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0016140f-7ee0-4b66-8afe-3a5aa32e9bd7"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG08")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 220.98 71.12)
+      (xy 220.98 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "543afae8-7ee9-4a97-8451-101486efa013"))
+  (global_label "3V3A"
+    (shape bidirectional)
+    (at 220.98 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "274f59d1-7d17-4fd2-8de3-4e08e9bada31")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 220.98 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 248.92 71.12 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "733542fc-0d1c-44cf-b55c-1b963bc89f06")
+    (property "Reference" "#FLG09"
+      (at 248.92 66.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG"
+      (at 248.92 67.32 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property "Footprint" ""
+      (at 248.92 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 248.92 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "6558f5c7-f607-49f4-aa3f-4653b267d164"))
+    (instances
+      (project "retro-game-pad-16"
+        (path "/48f165d5-7b00-47f4-b81e-f86f5c8cc1ab/a1865506-aadb-4831-9b25-f81fcec1496e"
+          (reference "#FLG09")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 248.92 71.12)
+      (xy 248.92 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8478b2fc-f4bd-475f-915c-3fe86c1cc722"))
+  (global_label "3V3HP"
+    (shape bidirectional)
+    (at 248.92 73.66 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "ee46719f-d966-4463-977e-fe134b689653")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 248.92 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (text "Mechanical: M3 legs and speaker"
+    (at 22.86 22.86 0)
+    (effects
+      (font
+        (size 2.2 2.2) bold)
+      (justify left bottom))
+    (uuid "2a302771-0f31-4b03-a950-cbe494c50bca")))

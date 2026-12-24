@@ -1,0 +1,195 @@
+(footprint "TI_RNM0015A"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "TI RNM0015A VQFN-HR 15 pin 2.5x3.0 mm, land pattern example from TPS63070 datasheet")
+  (attr smd)
+  (fp_text reference "REF**"
+    (at 0 -2.9)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp ef09d880-87b7-4530-b444-12df68480623))
+  (fp_text value "TI_RNM0015A"
+    (at 0 2.9)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp e2955538-047d-4ecc-b5d2-4b4a1faa6bc6))
+  (pad "1" smd roundrect
+    (at -1.15 -0.75)
+    (size 0.6 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 490e721d-eb81-4e35-a799-9419fe39f847))
+  (pad "2" smd roundrect
+    (at -1.15 -0.25)
+    (size 0.6 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 4d078fca-3c91-42bf-970d-bf14fd4867b1))
+  (pad "3" smd roundrect
+    (at -1.15 0.25)
+    (size 0.6 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 7859c708-8435-42b3-a1cb-d5953a589537))
+  (pad "4" smd roundrect
+    (at -1.15 0.75)
+    (size 0.6 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 93735390-5438-4fe7-8a9d-cf3fa3d7e3b1))
+  (pad "5" smd roundrect
+    (at -0.725 1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 8e572df3-c498-431a-bbd5-cf1c291a3234))
+  (pad "6" smd roundrect
+    (at -0.225 1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 80facecc-96cf-4700-a876-e85afb58f89f))
+  (pad "15" smd roundrect
+    (at -0.725 -1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp b0bcaef8-bffe-4b84-bf6f-c359783ae9a4))
+  (pad "14" smd roundrect
+    (at -0.225 -1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 2743f9d6-322d-4aee-95c0-b858f1c9386a))
+  (pad "7" smd roundrect
+    (at 0.275 1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 6b5ff67a-005a-45ca-a6dc-fdbea7251057))
+  (pad "8" smd roundrect
+    (at 0.775 1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 85b25d86-43cf-4e51-b9fa-01811a80ecc8))
+  (pad "7" smd rect
+    (at 0.525 1.225)
+    (size 0.75 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp fe2852f5-4f7d-430e-be22-395f46be83fb))
+  (pad "13" smd roundrect
+    (at 0.275 -1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 3b9c6544-32b7-434d-97bd-095e1a76ecfb))
+  (pad "12" smd roundrect
+    (at 0.775 -1.4)
+    (size 0.25 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 2936ce67-a677-4642-83f6-c846bc03adea))
+  (pad "13" smd rect
+    (at 0.525 -1.225)
+    (size 0.75 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp bdc9f205-2e5b-48f2-9970-b656f16f5d46))
+  (pad "9" smd roundrect
+    (at 0.775 0.5)
+    (size 1.35 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 95d9b45c-0eac-43fb-8a2b-ffcb8b83861c))
+  (pad "10" smd roundrect
+    (at 0.6 0)
+    (size 1.7 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 0196b92d-8096-48e4-a531-7963972eef31))
+  (pad "11" smd roundrect
+    (at 0.775 -0.5)
+    (size 1.35 0.25)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (tstamp 4346f8cb-73d1-4f71-a9bc-4801ed6a09f8))
+  (fp_line
+    (start -1.25 -1.5)
+    (end 1.25 -1.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp ad3dfd24-1f0c-4a33-9fb6-b9059ac041c5))
+  (fp_line
+    (start 1.25 -1.5)
+    (end 1.25 1.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 4d8d4db4-3487-4ec7-a55d-91551461b3ad))
+  (fp_line
+    (start 1.25 1.5)
+    (end -1.25 1.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 1e909d02-4b7e-4d5d-8528-74bb366af047))
+  (fp_line
+    (start -1.25 1.5)
+    (end -1.25 -1.5)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp e0285b8a-4663-4542-b3da-9a0e86124b9d))
+  (fp_line
+    (start -1.7 -1.95)
+    (end 1.7 -1.95)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 412680ba-c94e-4f76-9f3b-da2e6e168b7e))
+  (fp_line
+    (start 1.7 -1.95)
+    (end 1.7 1.95)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 44391c68-713d-444c-b216-24199b79781b))
+  (fp_line
+    (start 1.7 1.95)
+    (end -1.7 1.95)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp a17b1a3c-88a0-454a-b4e9-55196bd4e56c))
+  (fp_line
+    (start -1.7 1.95)
+    (end -1.7 -1.95)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp a644f889-568e-4a68-b21f-5145c94591ae))
+  (fp_circle
+    (center -1.75 -1.2)
+    (end -1.65 -1.2)
+    (stroke
+      (width 0.2)
+      (type solid))
+    (fill none)
+    (layer "F.SilkS")
+    (tstamp 0a088221-8411-447c-b342-13e32890edd3)))
