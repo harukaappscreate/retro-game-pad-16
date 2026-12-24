@@ -47,7 +47,7 @@ exactly what has been checked.
 |---|---|
 | ![Front](images/board_front.png) | ![Back](images/board_back.png) |
 
-190 x 126 mm, 4 layers, 255 parts. White solder mask, black silkscreen, ENIG. The picture on the back is drawn in gold.
+190 x 126 mm, 4 layers, 243 parts. White solder mask, black silkscreen, ENIG. The picture on the back is drawn in gold.
 
 | Part | What it does |
 |---|---|
@@ -61,8 +61,6 @@ exactly what has been checked.
 | USB-C | Power, programming, sound for a computer, and a drive for your own programs |
 | 4 x AAA | Alkaline or NiMH, in two polarized holders |
 
-The parts list is made for assembly by the factory. What stays for the hand: plug in the display, plug in the speaker, put on the
-key caps, screw on four legs.
 
 ### Batteries, and what can go wrong
 
@@ -74,7 +72,27 @@ key caps, screw on four legs.
 
 These are design values from the data sheets. They have not been measured.
 
-### Pins
+## Building one
+
+Nobody has built it yet, so take this as the plan. No soldering by hand is planned: the factory places the parts of both sides.
+
+1. **Order the board with assembly.** Upload `hardware/manufacturing/retro-game-pad-16_gerbers.zip`: 4 layers, 190 x 126 mm,
+   1.6 mm, white solder mask, black silkscreen, ENIG. The parts list is `..._bom.csv`, the places are in `..._positions.csv`.
+   Ask for assembly on both sides, and check in the preview that the polarized parts are turned the right way.
+2. **Buy what the factory does not place:** the display (Newhaven NHD-2.8-240320AF-CSXP-F), a flat 28 mm speaker (8 Ω, 1 W, with
+   a 2-pin JST-PH plug), 16 key caps for Kailh Choc V1, 18 caps for the Omron buttons (B32 series), 2 knobs for a 6 mm shaft,
+   4 standoffs with screws (M3, about 15 mm: the battery holders are 11.3 mm high), 4 AAA cells.
+3. **Check the power first**, without display and batteries: plug in USB-C, switch POWER on, and measure at the test points on the
+   back: 5V0, 3V3 and 1V8 against GND. The board does not say which way is on; the lamp next to POWER does.
+4. **Display:** unplug USB. Fold the flat cable under the panel, push it into J2 (it has contacts on both sides), close the lock,
+   and fix the panel inside the black frame with foam tape of about 3 mm. J2 is 2.1 mm high and sits under the panel.
+5. **Speaker:** plug it into J6 and stick it into the circle on the back.
+6. **Caps, knobs, legs.**
+7. **Firmware:** connect USB-C and write `firmware/dist/retro_game_pad_16_full.bin` to address `0x0`
+   ([how](firmware/README.md#put-it-on-the-board)). The music machine starts.
+8. **Batteries:** four of the same kind and age, alkaline or NiMH, as printed on the back.
+
+## Pins
 
 | GPIO | | GPIO | |
 |---|---|---|---|
