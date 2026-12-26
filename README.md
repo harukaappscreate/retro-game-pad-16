@@ -82,6 +82,8 @@ Nobody has built it yet, so take this as the plan. No soldering by hand is plann
 2. **Buy what the factory does not place:** the display (Newhaven NHD-2.8-240320AF-CSXP-F), a flat 28 mm speaker (8 Ω, 1 W, with
    a 2-pin JST-PH plug), 16 key caps for Kailh Choc V1, 18 caps for the Omron buttons (B32 series), 2 knobs for a 6 mm shaft,
    4 standoffs with screws (M3, about 15 mm: the battery holders are 11.3 mm high), 4 AAA cells.
+   The battery holders (2 x Keystone 1078) are in the parts list, but can be hard to get: on 2026-12-26 DigiKey had none and
+   Mouser had some. The board is designed to run from USB-C without them, so they can be left out and added later.
 3. **Check the power first**, without display and batteries: plug in USB-C, switch POWER on, and measure at the test points on the
    back: 5V0, 3V3 and 1V8 against GND. The board does not say which way is on; the lamp next to POWER does.
 4. **Display:** unplug USB. Fold the flat cable under the panel, push it into J2 (it has contacts on both sides), close the lock,
